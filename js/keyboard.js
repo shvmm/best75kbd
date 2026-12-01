@@ -5,6 +5,7 @@
 //   hold it while tapping other keys, or tap it once and it applies to the next key.
 //   Tapping a latched modifier again releases it.
 // Fn + ` toggles FnLock, which keeps the Fn layer (numpad, WASD arrows, media keys) on.
+// Fn + F12 toggles the numpad lock, which turns on just the numpad keys.
 
 (() => {
   'use strict';
@@ -23,7 +24,8 @@
   const output = document.getElementById('output');
   const statusKeys = document.getElementById('status-keys');
   const statusQmk = document.getElementById('status-qmk');
-  const badges = { caps: document.getElementById('badge-caps'), fnlock: document.getElementById('badge-fnlock') };
+  const badges = { caps: document.getElementById('badge-caps'), fnlock: document.getElementById('badge-fnlock'),
+    numpad: document.getElementById('badge-numpad') };
 
   const store = {
     get(name, fallback) {
@@ -41,6 +43,7 @@
     layout: pick(params.get('layout')) || pick(store.get('layout')) || 'ansi',
     caps: false,
     fnLock: params.has('fnlock'),
+    numpad: params.has('numpad'), // numpad lock (Fn + F12)
     haptics: store.get('haptics', '1') === '1',
     mods: Object.fromEntries(MODS.map((m) => [m, { down: 0, latched: false, used: false, cancel: false }])),
   };
@@ -76,7 +79,7 @@
     if (key.fn) el.classList.add('has-fn');
     if (key.fn?.numpad) el.classList.add('k-numpad');
     if (key.fn?.arrow) el.classList.add('k-arrows');
-    if (id === 'caps' || id === 'fn' || id === 'grv') el.classList.add('has-led');
+    if (['caps', 'fn', 'grv', 'f12'].includes(id)) el.classList.add('has-led');
 
     const cap = document.createElement('span');
     cap.className = 'cap';
@@ -109,15 +112,18 @@
     board.classList.toggle('layer-fn', fnLayer());
     board.classList.toggle('shift-on', isOn('shift'));
     board.classList.toggle('altgr-on', isOn('altgr'));
+    board.classList.toggle('layer-num', state.numpad && !fnLayer());
     for (const el of board.children) {
       const id = el.dataset.id;
       const mod = KEYS[id].mod;
       el.classList.toggle('latched', Boolean(mod && state.mods[mod].latched));
       el.classList.toggle('held', Boolean(mod && state.mods[mod].down > 0));
-      el.classList.toggle('locked', (id === 'caps' && state.caps) || ((id === 'fn' || id === 'grv') && state.fnLock));
+      el.classList.toggle('locked', (id === 'caps' && state.caps) || ((id === 'fn' || id === 'grv') && state.fnLock)
+        || (id === 'f12' && state.numpad));
     }
     badges.caps.hidden = !state.caps;
     badges.fnlock.hidden = !state.fnLock;
+    badges.numpad.hidden = !state.numpad;
   }
 
   const flashes = new WeakMap();
@@ -144,7 +150,8 @@
   // Work out what pressing `id` does with the current modifiers and layer.
   function resolve(id) {
     const key = KEYS[id];
-    let fn = fnLayer() && key.fn ? key.fn : null;
+    const fromNumpad = !fnLayer() && state.numpad && Boolean(key.fn?.numpad);
+    let fn = (fnLayer() || fromNumpad) && key.fn ? key.fn : null;
     // Only Fn + ` toggles FnLock; with FnLock on and Fn up, ` types a backtick (same as the firmware).
     if (fn?.action === 'fnlock' && !isOn('fn')) fn = null;
 
@@ -165,15 +172,15 @@
 
     const prefix = [
       ...MODS.filter((m) => m !== 'fn' && isOn(m)).map((m) => MOD_NAME[m]),
-      ...(isOn('fn') ? ['Fn'] : state.fnLock && fn ? ['FnLock'] : []),
+      ...(isOn('fn') ? ['Fn'] : state.fnLock && fn ? ['FnLock'] : fromNumpad ? ['NumPad'] : []),
     ];
-    const shown = text && !TYPED[key.action] ? `  →  ${text}` : fn && !fn.char ? `  →  ${fn.label}` : '';
+    const shown = text && !TYPED[key.action] ? `  →  ${text}` : fn && !fn.char ? `  →  ${fn.desc ?? fn.label}` : '';
     const label = [...prefix, capName(key) || 'Space'].join(' + ') + shown;
 
     let qmk = useAltGr ? `RALT(${key.qmk})` : spec.qmk;
     const wrap = fn ? chord : [...chord, ...(shift && !useAltGr ? ['shift'] : [])];
     for (const m of wrap.reverse()) qmk = `${MOD_QMK[m]}(${qmk})`;
-    if (fn) qmk += state.fnLock && !isOn('fn') ? '  · layer _FNLK' : '  · layer _FN';
+    if (fn) qmk += fromNumpad ? '  · layer _NUM' : state.fnLock && !isOn('fn') ? '  · layer _FNLK' : '  · layer _FN';
 
     return { text, action, label, qmk };
   }
@@ -184,7 +191,10 @@
     if (action === 'delete') return erase(1);
     if (action === 'caps') state.caps = !state.caps;
     if (action === 'fnlock') state.fnLock = !state.fnLock;
+    if (action === 'numpad') state.numpad = !state.numpad;
   }
+
+  const LOCKS = { caps: () => state.caps, fnlock: () => state.fnLock, numpad: () => state.numpad };
 
   const repeats = (r) => Boolean(r.text) || r.action === 'backspace' || r.action === 'delete';
 
@@ -253,7 +263,8 @@
     const result = resolve(id);
     consumeMods();
     perform(result);
-    showStatus(result.label, result.qmk);
+    const lock = LOCKS[result.action];
+    showStatus(lock ? `${result.label}: ${lock() ? 'on' : 'off'}` : result.label, result.qmk);
     sync();
     if (repeats(result)) {
       entry.delay = setTimeout(() => {

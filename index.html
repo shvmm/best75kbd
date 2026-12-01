@@ -16,12 +16,13 @@
   <main class="app">
     <section class="top">
       <textarea id="output" inputmode="none" spellcheck="false" autocomplete="off" autocapitalize="off"
-        aria-label="Typed text" placeholder="Tap the keys below. Fn + U I O / J K L is the numpad, Fn + WASD the arrows, Fn + ` locks the Fn layer."></textarea>
+        aria-label="Typed text" placeholder="Tap the keys below. Fn + U I O / J K L is the numpad, Fn + WASD the arrows, Fn + ` locks the Fn layer, Fn + F12 locks just the numpad."></textarea>
       <div class="panel">
         <div class="row">
           <strong class="brand">bestkbd</strong>
           <span class="badge" id="badge-caps" hidden>Caps</span>
           <span class="badge badge-fn" id="badge-fnlock" hidden>FnLock</span>
+          <span class="badge badge-fn" id="badge-numpad" hidden>NumPad</span>
           <div class="seg" role="radiogroup" aria-label="Layout">
             <button type="button" role="radio" data-layout="ansi" aria-checked="true">ANSI</button>
             <button type="button" role="radio" data-layout="iso" aria-checked="false">ISO</button>

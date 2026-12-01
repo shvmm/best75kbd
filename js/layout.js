@@ -9,8 +9,10 @@
 //   action  editing action (backspace, delete, enter, tab, space, caps)
 //   qmk     QMK keycode on the base layer
 //   code    KeyboardEvent.code values that light this key from a physical keyboard
-//   fn      what the key does on the Fn layer: { label, char, qmk, action, code }
+//   fn      what the key does on the Fn layer: { label, desc, char, qmk, action, code }
 //           Keys without `fn` fall through to the base layer (QMK: _______).
+//           Keys marked `numpad` also switch to their Fn function while the numpad lock
+//           (Fn + F12, QMK layer _NUM) is on.
 
 (() => {
   'use strict';
@@ -31,10 +33,11 @@
     f6:    k('KC_F6',   { label: 'F6',  fn: media('Next', 'KC_MNXT', 'MediaTrackNext') }),
     f7:    k('KC_F7',   { label: 'F7',  fn: media('Play', 'KC_MPLY', 'MediaPlayPause') }),
     f8:    k('KC_F8',   { label: 'F8',  fn: media('Stop', 'KC_MSTP', 'MediaStop') }),
-    f9:    k('KC_F9',   { label: 'F9',  fn: media('M', 'TBD') }),
+    f9:    k('KC_F9',   { label: 'F9',  fn: { ...media('M', 'KC_MUTE'), desc: 'Mute' } }),
     f10:   k('KC_F10',  { label: 'F10', fn: media('Bri−', 'KC_BRID') }),
     f11:   k('KC_F11',  { label: 'F11', fn: media('Bri+', 'KC_BRIU') }),
-    f12:   k('KC_F12',  { label: 'F12', fn: media('Toggle', 'TBD') }),
+    // Fn + F12 turns the numpad keys on or off by themselves (no Fn needed, WASD stays WASD).
+    f12:   k('KC_F12',  { label: 'F12', fn: { label: 'Toggle', desc: 'Numpad lock', qmk: 'TG(_NUM)', action: 'numpad' } }),
     prtsc: k('KC_PSCR', { label: 'PrtSc', code: ['PrintScreen'], fn: media('NumLk', 'KC_NUM', 'NumLock') }),
     pause: k('KC_PAUS', { label: 'Pause', code: ['Pause'], fn: media('ScrLk', 'KC_SCRL', 'ScrollLock') }),
     del:   k('KC_DEL',  { label: 'Delete', action: 'delete', code: ['Delete'], fn: media('Insert', 'KC_INS', 'Insert') }),

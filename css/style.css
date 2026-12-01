@@ -280,6 +280,16 @@ button { font: inherit; color: inherit; }
 .layer-fn .k-named .lg-fn { font-size: calc(var(--u) * 0.2); }
 .layer-fn .has-fn.fn-same .lg.lg-base { opacity: 1; color: var(--fn); font-weight: 700; font-size: calc(var(--u) * 0.3); }
 
+/* Numpad lock: only the numpad keys switch to their Fn legends */
+.layer-num .k-numpad .lg:not(.lg-fn) { opacity: 0.3; }
+.layer-num .k-numpad .lg-fn {
+  grid-area: 1 / 1 / 3 / 2;
+  place-self: center;
+  font-size: calc(var(--u) * 0.3);
+  font-weight: 700;
+}
+.layer-num .k-numpad.fn-same .lg.lg-base { opacity: 1; color: var(--fn); font-weight: 700; font-size: calc(var(--u) * 0.3); }
+
 /* ISO Enter: 1.5u on top, 1.25u underneath */
 .iso-enter {
   clip-path: polygon(0 0, 100% 0, 100% 100%, calc(var(--u) * 0.25) 100%,

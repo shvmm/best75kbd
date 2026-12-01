@@ -25,13 +25,15 @@ Layers:
 | Layer | How you get it | What it does |
 |---|---|---|
 | `_BASE` | always | normal typing |
-| `_FN` | hold **Fn** | numpad: `7 8 9` / `U I O` = 4 5 6 / `J K L` = 1 2 3 / `M` = 00 / `,` = 0 / `.` = . ; `0` = +, `P` = −, `;` = ×, `/` = ÷ <br> arrows: `W A S D` <br> F1 mute, F2/F3 volume, F5–F8 media, F10/F11 brightness, PrtSc → NumLk, Pause → ScrLk, Delete → Insert |
+| `_NUM` | **Fn + F12** toggles it | just the numpad keys (the same ones as on `_FN`); everything else, WASD included, types normally |
+| `_FN` | hold **Fn** | numpad: `7 8 9` / `U I O` = 4 5 6 / `J K L` = 1 2 3 / `M` = 00 / `,` = 0 / `.` = . ; `0` = +, `P` = −, `;` = ×, `/` = ÷ <br> arrows: `W A S D` <br> F1 and F9 mute, F2/F3 volume, F5–F8 media, F10/F11 brightness, F12 numpad lock, PrtSc → NumLk, Pause → ScrLk, Delete → Insert |
 | `_FNLK` | **Fn + \`** toggles it | the same as `_FN`, but stays on (FnLock). Press Fn + \` again to turn it off |
 
 FnLock uses its own layer because a `TG()` on the layer that `MO(_FN)` holds would be switched off again
 as soon as Fn is released.
 
-Still to decide: what Fn + F9 ("M") and Fn + F12 ("Toggle") should send. They are plain F9 / F12 for now.
+The numpad keycodes (`KC_P1` …) type digits only while the computer's Num Lock is on. If they move the
+cursor instead, press Fn + PrtSc (Num Lock).
 
 ## ₹ on AltGr + 4
 

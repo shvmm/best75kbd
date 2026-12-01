@@ -22,9 +22,11 @@ I can't wait for this keyboard to become a physical reality.
 | `W A S D` | ↑ ← ↓ → |
 | `F1`–`F3` | mute, volume down, volume up |
 | `F5`–`F8` | previous, next, play/pause, stop |
+| `F9` | mute |
 | `F10` `F11` | brightness down, up |
 | `PrtSc` · `Pause` · `Delete` | Num Lock · Scroll Lock · Insert |
 | `` ` `` | **FnLock**: keeps the Fn layer on until you press Fn + `` ` `` again |
+| `F12` | **Numpad lock**: turns on just the numpad keys, no Fn needed (WASD stays WASD), until you press Fn + `F12` again |
 
 **AltGr + 4** types **₹** (Shift + 4 is still `$`).
 
@@ -39,7 +41,7 @@ I can't wait for this keyboard to become a physical reality.
   status line shows what the key would send, including its [QMK](https://qmk.fm) keycode.
 * On a computer, pressing keys on your real keyboard lights up the matching on-screen keys.
 * **Full screen** hides the browser bars on phones and turns the screen sideways where the phone allows it.
-* `?layout=iso` in the address opens the ISO layout; `?fnlock` opens with FnLock on.
+* `?layout=iso` in the address opens the ISO layout; `?fnlock` opens with FnLock on, `?numpad` with the numpad lock on.
 
 No build step and no dependencies: open `index.html` in a browser, or serve the folder with any static
 server (for example `python -m http.server`).
