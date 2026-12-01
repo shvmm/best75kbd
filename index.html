@@ -1,117 +1,47 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!doctype html>
+<html lang="en">
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-	
-	<title>Online Keyboard</title>
-	<link rel="stylesheet" type="text/css" href="css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="bestkbd: a 75% keyboard layout with a numpad and arrow keys built into the Fn layer. Try it on a touchscreen.">
+  <meta name="theme-color" content="#eceef1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16191d" media="(prefers-color-scheme: dark)">
+  <title>bestkbd · 75% keyboard with a built-in numpad</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='7' width='30' height='18' rx='3' fill='%23334155'/%3E%3Cg fill='%23fff'%3E%3Crect x='4' y='10' width='4' height='4' rx='1'/%3E%3Crect x='10' y='10' width='4' height='4' rx='1'/%3E%3Crect x='16' y='10' width='4' height='4' rx='1'/%3E%3Crect x='8' y='18' width='16' height='4' rx='1'/%3E%3C/g%3E%3Crect x='22' y='10' width='6' height='4' rx='1' fill='%2386c98e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/layout.js" defer></script>
+  <script src="js/keyboard.js" defer></script>
 </head>
 <body>
-
-<div id="container">
-	<textarea id="write" rows="6" cols="60"></textarea>
-	<ul id="keyboard">
-		
-		<li class="letter">Esc</li>
-		<li class="function"><span class="off">F1</span><span class="on">Mute</span></li>
-		<li class="function"><span class="off">F2</span><span class="on">V-</span></li>
-		<li class="function"><span class="off">F3</span><span class="on">V+</span></li>
-		<li class="function"><span class="off">F4</span><span class="on">Blank</span></li>
-		<li class="function"><span class="off">F5</span><span class="on">Prev</span></li>
-		<li class="function"><span class="off">F6</span><span class="on">Next</span></li>
-		<li class="function"><span class="off">F7</span><span class="on">Play</span></li>
-		<li class="function"><span class="off">F8</span><span class="on">Stop</span></li>
-		<li class="function"><span class="off">F9</span><span class="on">M</span></li>
-		<li class="function"><span class="off">F10</span><span class="on">B-</span></li>
-		<li class="function"><span class="off">F11</span><span class="on">B+</span></li>
-		<li class="function"><span class="off">F12</span><span class="on">Toggle</span></li>
-		<li class="function"><span class="off">PrtSc</span><span class="on">NumLk</span></li>
-		<li class="function"><span class="off">Pause</span><span class="on">ScrLk</span></li>
-		<li class="function lastitem"><span class="off">Delete</span><span class="on">Insert</span></li>
-
-
-		<li class="tilde"><span class="off">`</span><span class="on">~</span></li>
-		<li class="symbol"><span class="off">1</span><span class="on">!</span></li>
-		<li class="symbol"><span class="off">2</span><span class="on">@</span></li>
-		<li class="symbol"><span class="off">3</span><span class="on">#</span></li>
-		<li class="symbol"><span class="off">4</span><span class="on">₹</span></li>
-		<li class="symbol"><span class="off">5</span><span class="on">%</span></li>
-		<li class="symbol"><span class="off">6</span><span class="on">^</span></li>
-		<li class="symbol"><span class="off">7</span><span class="on">&amp;</span></li>
-		<li class="symbol"><span class="off">8</span><span class="on">*</span></li>
-		<li class="symbol"><span class="off">9</span><span class="on">(</span></li>
-		<li class="symbol"><span class="off">0</span><span class="on">)</span></li>
-		<li class="symbol"><span class="off">-</span><span class="on">_</span></li>
-		<li class="symbol"><span class="off">=</span><span class="on">+</span></li>
-		<li class="delete">Backspace</li>
-
-		<li class="letter">Home</li>
-
-		<li class="tab">Tab</li>
-		<li class="letter">q</li>
-		<li class="letter">w</li>
-		<li class="letter">e</li>
-		<li class="letter">r</li>
-		<li class="letter">t</li>
-		<li class="letter">y</li>
-		<li class="letter">u</li>
-		<li class="letter">i</li>
-		<li class="letter">o</li>
-		<li class="letter">p</li>
-		<li class="symbol"><span class="off">[</span><span class="on">{</span></li>
-		<li class="symbol"><span class="off">]</span><span class="on">}</span></li>
-		<li class="tilde"><span class="off">\</span><span class="on">|</span></li>
-
-		<li class="symbol">PgUp</li>
-
-
-		<li class="capslock">Caps Lock</li>
-		<li class="letter">a</li>
-		<li class="letter">s</li>
-		<li class="letter">d</li>
-		<li class="letter">f</li>
-		<li class="letter">g</li>
-		<li class="letter">h</li>
-		<li class="letter">j</li>
-		<li class="letter">k</li>
-		<li class="letter">l</li>
-		<li class="symbol"><span class="off">;</span><span class="on">:</span></li>
-		<li class="symbol"><span class="off">'</span><span class="on">&quot;</span></li>
-		<li class="return lastitem">Enter</li>
-		<li class="pgdn">PgDn</li>
-		<li class="left-shift">Shift</li>
-		<li class="letter">z</li>
-		<li class="letter">x</li>
-		<li class="letter">c</li>
-		<li class="letter">v</li>
-		<li class="letter">b</li>
-		<li class="letter">n</li>
-		<li class="letter">m</li>
-		<li class="symbol"><span class="off">,</span><span class="on">&lt;</span></li>
-		<li class="symbol"><span class="off">.</span><span class="on">&gt;</span></li>
-		<li class="symbol"><span class="off">/</span><span class="on">?</span></li>
-		<li class="right-shift">Shift</li>
-
-		<li class="Up">Up</li>
-		<li class="End">End</li>
-
-		<li class="Ctrl">Ctrl</li>
-		<li class="Super">Win</li>
-		<li class="Alt left">Alt</li>
-
-		<li class="space">&nbsp;</li>
-
-		<li class="Alt right">AltGr</li>
-		<li class="Fn">Fn</li>
-		<li class="rCtrl">Ctrl</li>
-		<li class="Left">Left</li>
-		<li class="Down">Down</li>
-		<li class="Right">Right</li>
-
-	</ul>
-</div>
-
-<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.3.2/jquery.min.js"></script>
-<script type="text/javascript" src="js/keyboard.js"></script>
+  <main class="app">
+    <section class="top">
+      <textarea id="output" inputmode="none" spellcheck="false" autocomplete="off" autocapitalize="off"
+        aria-label="Typed text" placeholder="Tap the keys below. Fn + U I O / J K L is the numpad, Fn + WASD the arrows, Fn + ` locks the Fn layer."></textarea>
+      <div class="panel">
+        <div class="row">
+          <strong class="brand">bestkbd</strong>
+          <span class="badge" id="badge-caps" hidden>Caps</span>
+          <span class="badge badge-fn" id="badge-fnlock" hidden>FnLock</span>
+          <div class="seg" role="radiogroup" aria-label="Layout">
+            <button type="button" role="radio" data-layout="ansi" aria-checked="true">ANSI</button>
+            <button type="button" role="radio" data-layout="iso" aria-checked="false">ISO</button>
+          </div>
+        </div>
+        <div class="row tools">
+          <button type="button" id="haptics" aria-pressed="true">Vibrate</button>
+          <button type="button" id="fullscreen">Full screen</button>
+          <button type="button" id="clear">Clear</button>
+          <a href="https://github.com/shvmm/bestkbd">Source</a>
+        </div>
+        <output class="status" aria-live="polite">
+          <span id="status-keys">Ready</span>
+          <code id="status-qmk"></code>
+        </output>
+      </div>
+    </section>
+    <p class="rotate-hint">Turn your phone sideways for bigger keys.</p>
+    <div id="keyboard" class="keyboard" role="group" aria-label="bestkbd keyboard"></div>
+    <noscript><p class="rotate-hint" style="display:block">The keyboard needs JavaScript.</p></noscript>
+  </main>
 </body>
 </html>
