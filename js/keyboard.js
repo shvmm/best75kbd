@@ -56,6 +56,7 @@
   function legend(cls, text) {
     const span = document.createElement('span');
     span.className = `lg ${cls}`;
+    if (/\p{Emoji_Presentation}/u.test(text)) span.classList.add('lg-emoji');
     span.textContent = text;
     return span;
   }

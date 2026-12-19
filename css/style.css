@@ -278,6 +278,7 @@ button { font: inherit; color: inherit; }
   font-weight: 700;
 }
 .layer-fn .k-named .lg-fn { font-size: calc(var(--u) * 0.2); }
+.lg-fn.lg-emoji, .layer-fn .k-named .lg-fn.lg-emoji { font-size: calc(var(--u) * 0.32); }
 .layer-fn .has-fn.fn-same .lg.lg-base { opacity: 1; color: var(--fn); font-weight: 700; font-size: calc(var(--u) * 0.3); }
 
 /* Numpad lock: only the numpad keys switch to their Fn legends */
