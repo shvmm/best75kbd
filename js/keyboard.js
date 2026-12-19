@@ -91,7 +91,7 @@
     else if (key.fn) el.classList.add('fn-same'); // numpad 7 8 9: same legend on both layers
     el.append(cap);
 
-    const extra = [key.shift && `Shift ${key.shift}`, key.altgr && `AltGr ${key.altgr}`, key.fn && `Fn ${key.fn.label}`];
+    const extra = [key.shift && `Shift ${key.shift}`, key.altgr && `AltGr ${key.altgr}`, key.fn && `Fn ${key.fn.desc ?? key.fn.label}`];
     el.setAttribute('aria-label', [capName(key) || 'Space', ...extra.filter(Boolean)].join(', '));
     return el;
   }
@@ -324,7 +324,7 @@
     physical.set(e.code, { el, t0: performance.now() });
     flashDown(el);
     const fromFnLayer = KEYS[id].fn?.code?.includes(e.code);
-    const name = fromFnLayer ? `Fn + ${capName(KEYS[id])}  →  ${KEYS[id].fn.label}` : capName(KEYS[id]) || 'Space';
+    const name = fromFnLayer ? `Fn + ${capName(KEYS[id])}  →  ${KEYS[id].fn.desc ?? KEYS[id].fn.label}` : capName(KEYS[id]) || 'Space';
     showStatus(`${name}  (physical ${e.code})`, fromFnLayer ? KEYS[id].fn.qmk : KEYS[id].qmk);
   });
 
