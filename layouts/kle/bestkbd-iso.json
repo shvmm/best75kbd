@@ -9,8 +9,8 @@
       "c": "#cccccc"
     },
     "F1\n\n\n\nMute",
-    "F2\n\n\n\n🔉",
-    "F3\n\n\n\n🔊",
+    "F2\n\n\n\n−🔉",
+    "F3\n\n\n\n+🔊",
     "F4",
     {
       "c": "#999999"
@@ -23,8 +23,8 @@
       "c": "#cccccc"
     },
     "F9\n\n\n\nM",
-    "F10\n\n\n\n🔅",
-    "F11\n\n\n\n🔆",
+    "F10\n\n\n\n−🔅",
+    "F11\n\n\n\n+🔆",
     "F12\n\n\n\nToggle",
     {
       "c": "#999999",
